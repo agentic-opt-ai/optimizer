@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BusinessOpt AI — Embedded Optimization Agent</title>
+  <meta name="description" content="An embedded AI agent that streamlines operations, reduces costs, and optimizes revenue across your business." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: #111a2b;
+      --muted: #7f8ca8;
+      --text: #eaf0ff;
+      --brand: #5b9cff;
+      --brand-2: #35e0a1;
+      --danger: #ff5b77;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text); background: radial-gradient(1200px 800px at 80% -10%, rgba(91,156,255,.2), transparent 60%),
+                           radial-gradient(800px 600px at 10% -10%, rgba(53,224,161,.18), transparent 55%),
+                           var(--bg);
+    }
+    a{color:var(--brand)}
+    .container{max-width:1180px; margin-inline:auto; padding: 28px 20px}
+    header.nav{display:flex; align-items:center; justify-content:space-between; gap:16px;}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .logo-badge{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow)}
+    .logo-badge svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+    .nav-actions{display:flex; gap:10px; align-items:center}
+    .btn{appearance:none; border:0; padding:12px 16px; border-radius:12px; font-weight:600; cursor:pointer; transition:.2s transform,.2s box-shadow,.2s background;
+      background:#1b2740; color:var(--text); box-shadow: var(--shadow)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background: linear-gradient(135deg, var(--brand), var(--brand-2))}
+
+    .hero{padding: 48px 20px 16px}
+    .hero-grid{display:grid; grid-template-columns: 1.15fr .85fr; gap:28px}
+    @media (max-width: 900px){ .hero-grid{grid-template-columns:1fr} }
+    .hero h1{font-size: clamp(28px, 4vw, 48px); line-height:1.1; margin:0 0 16px}
+    .hero p{color:var(--muted); font-size: clamp(14px, 1.7vw, 18px); margin:0 0 24px}
+    .hero .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .stat-cards{display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-top:24px}
+    @media (max-width: 900px){ .stat-cards{grid-template-columns:repeat(2,1fr)} }
+    .card{background: rgba(17,26,43,.75); border:1px solid rgba(255,255,255,.06); padding:18px; border-radius: var(--radius); backdrop-filter: blur(8px)}
+    .card h3{margin:0 0 10px; font-size:18px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    footer{padding:36px 20px; color:var(--muted)}
+    footer .row{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+    /* Agent Widget */
+    #agent-container{width:100%; height:80vh; margin:20px auto; border:1px solid rgba(255,255,255,.1); border-radius:20px; box-shadow: var(--shadow); overflow:hidden}
+    #agent-iframe{width:100%; height:100%; border:0}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <div class="logo">
+        <span class="logo-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2l3.5 6H8.5L12 2z" fill="white"/>
+            <path d="M12 22l-3.5-6h7L12 22z" fill="white" opacity=".7"/>
+            <circle cx="12" cy="12" r="3" fill="white" opacity=".9"/>
+          </svg>
+        </span>
+        <span>BusinessOpt AI</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Optimize. Automate. Grow.</h1>
+          <p>Embed an AI co-worker that audits your workflows, trims waste, and boosts revenue. From cost modeling and process automation to forecasting and experimentation, BusinessOpt turns data into action <em>inside</em> your website.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Optimization Agent</h2>
+      <div id="agent-container">
+        <iframe id="agent-iframe" src="https://biz-optimize-ai-jaydataiot.replit.app" title="Business Optimization AI Agent"></iframe>
+      </div>
+    </section>
+
+    <footer>
+      <div class="row">
+        <div>© <span id="year"></span> BusinessOpt. All rights reserved.</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
